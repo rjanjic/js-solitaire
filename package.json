@@ -2,43 +2,16 @@
     "name": "js-solitaire",
     "version": "0.1.0",
     "author": "Radovan Janjic <hi@radovanjanjic.com>",
-    "devDependencies": {
-        "@babel/core": "^7.26.10",
-        "@babel/preset-env": "^7.26.9",
-        "autoprefixer": "10.4.21",
-        "babel-eslint": "10.1.0",
-        "babel-loader": "10.0.0",
-        "babel-plugin-transform-object-rest-spread": "^6.26.0",
-        "babel-preset-env": "^1.6.0",
-        "babel-runtime": "6.26.0",
-        "copy-webpack-plugin": "^13.0.0",
-        "css-loader": "^7.1.2",
-        "cssnano": "^7.0.6",
-        "dotenv": "16.4.7",
-        "eslint": "9.22.0",
-        "eslint-loader": "4.0.2",
-        "eslint-plugin-flowtype": "^8.0.3",
-        "eslint-plugin-import": "2.31.0",
-        "extract-text-webpack-plugin": "3.0.2",
-        "file-loader": "6.2.0",
-        "fs-extra": "11.3.0",
-        "html-webpack-plugin": "5.6.3",
-        "object-assign": "4.1.1",
-        "postcss-flexbugs-fixes": "5.0.2",
-        "postcss-loader": "^8.1.1",
-        "sass": "^1.85.1",
-        "sass-loader": "^16.0.5",
-        "shallowequal": "^1.0.2",
-        "style-loader": "^4.0.0",
-        "uglifyjs-webpack-plugin": "^2.2.0",
-        "url-loader": "4.1.1",
-        "webpack": "5.98.0",
-        "webpack-dev-server": "5.2.0"
-    },
     "scripts": {
-        "start": "node scripts/start.js",
-        "build": "node scripts/build.js"
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
     },
-    "dependencies": {
+    "devDependencies": {
+        "sass-embedded": "^1.97.1",
+        "vite": "npm:rolldown-vite@7.2.5"
+    },
+    "overrides": {
+        "vite": "npm:rolldown-vite@7.2.5"
     }
 }
