@@ -8,9 +8,13 @@ const finishContainerEl = document.getElementById('js-finish');
 const deskContainerEl = document.getElementById('js-board');
 const deckPileEl = document.getElementById('js-deck-pile');
 const resetEl = document.getElementById('js-reset');
+const onedrawEl = document.getElementById('1-draw-mode');
+const threedrawEl = document.getElementById('3-draw-mode');
 
 const cardWidth = 71;
 const cardHeight = 96;
+const DEFAULT_DRAW_QUANTITY = 3; // there are two modes to this game - draw 1, and draw 3
+
 const state = {
     // clubs (♣), diamonds (♦), hearts (♥) and spades (♠)
     types: ['c', 'd', 'h', 's'],
@@ -301,13 +305,15 @@ const handleClick = index => event => {
         } else {
             return;
         }
-        gameFinish();
+        gameFinishCheck();
     } else {
         // is on deal deck
         const { location, pile } = getCardLocation(index);
+
+        const draw_quantity = localStorage.getItem('draw-quantity') ?? DEFAULT_DRAW_QUANTITY;
         if (location === 'deal' && pile === 'pile') {
             const max = state.deal.pile.cards.length - 1;
-            const min = Math.max(-1, max - 3);
+            const min = Math.max(-1, max - draw_quantity);
 
             for (let i = max; i > min; i--) {
                 const card = state.deal.pile.cards[i];
@@ -421,7 +427,7 @@ const dropCard = (x, y) => {
             destination.el.appendChild(state.moving.element);
 
             // check game finish
-            gameFinish();
+            gameFinishCheck();
 
             // face up last on desk
             const {
@@ -537,8 +543,7 @@ const getAvailableDestinations = (index, first = false) => {
 };
 
 
-const gameFinish = () => {
-    // game finish check
+const gameFinishCheck = () => {
     for (let i = 3; i >= 0; i--) {
         const l = state.finish[i].cards.length;
         if (l < 13) return;
@@ -660,6 +665,19 @@ const win = (canvasWidth, canvasHeight, canvasLeft, canvasTop) => {
     document.addEventListener('click', removeAnimation, false);
 };
 
+function setDrawMode(drawQuantity) {
+    localStorage.setItem("draw-quantity", drawQuantity)
+    if (drawQuantity === 1) {
+        onedrawEl.classList.remove("unselected")
+        threedrawEl.classList.add("unselected")
+    } else {
+        onedrawEl.classList.add("unselected")
+        threedrawEl.classList.remove("unselected")
+    }
+
+    document.querySelector(".solitaire").setAttribute("data-draw-mode", drawQuantity)
+}
+
 function initSolitaire() {
     // add sprite
     const css = document.createElement('style');
@@ -716,6 +734,14 @@ function initSolitaire() {
 
     dealPileEl.onclick = restartDeal;
     resetEl.onclick = resetGame;
+    onedrawEl.onclick = () => {
+        setDrawMode(1);
+        resetGame();
+    }
+    threedrawEl.onclick = () => {
+        setDrawMode(3);
+        resetGame();
+    };
     window.onmousemove = handleMove;
     window.onmouseup = releaseMove;
 
