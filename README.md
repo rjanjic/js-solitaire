@@ -1,11 +1,9 @@
 # JavaScript Solitaire Game
 
-DEV env: `yarn && yarn start`
+DEV env: `npm i && npm dev`
 
-Production build: `yarn build`
+Production build: `npm build`
 
 ![JavaScript Solitaire](https://raw.githubusercontent.com/uzi88/js-solitaire/master/screen-shot.png)
 
 ![JavaScript Solitaire Win](https://raw.githubusercontent.com/uzi88/js-solitaire/master/screen-shot-win.png)
-
-Demo: http://radovanjanjic.com/js-solitaire/
