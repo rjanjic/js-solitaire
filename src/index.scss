@@ -124,11 +124,10 @@ body {
         left: 95px;
         top: 0;
         position: absolute;
-
-        .card:last-child {
-            left: 20px;
-        }
-
+    }
+}
+.solitaire[data-draw-mode="3"] .deck {
+    &__deal {
         .card:last-child {
             left: 20px;
         }
@@ -146,6 +145,7 @@ body {
         }
     }
 }
+
 
 .finish-deck {
     position: absolute;
@@ -208,17 +208,19 @@ body {
     );
 }
 
-.new-game {
+.header-button {
     background-color: transparent;
     border-radius: 0;
-    padding: 0;
+    padding: 2px 4px;
     border: 0;
     cursor: pointer;
     white-space: nowrap;
-    outline: 0;
 
     &:active {
         background-color: #999;
+    }
+    &.unselected{
+        opacity: 0.5;
     }
 }
 
