@@ -10,7 +10,22 @@ const config = env === 'development'
 
 const { inject } = config;
 
+const fs = require('fs');
+const path = require('path');
+
 const plugins = [
+    // Copy root index.html to build
+    new CopyWebpackPlugin([{
+        from: path.join(paths.root, 'index.html'),
+        to: path.join(paths.build, 'index.html'),
+        transform: (content) => {
+            let changed = content.toString();
+            for (const key in inject) {
+                changed = changed.replace(`%${key}%`, inject[key]);
+            }
+            return changed;
+        }
+    }]),
     new CopyWebpackPlugin([{
         from: '**/*',
         transform: (content, path) => {
